@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABM TOP INTL COMPS LTD — Giving You the Best of All Gadgets</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --red: #cc0000;
+        --red-dark: #990000;
+        --red-glow: rgba(204, 0, 0, 0.18);
+        --black: #0d0d0d;
+        --card: #181818;
+        --card2: #1f1f1f;
+        --white: #ffffff;
+        --off-white: #f5f5f5;
+        --gray: #888888;
+        --light-gray: #cccccc;
+        --border: #2e2e2e;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Barlow", sans-serif;
+        background: var(--black);
+        color: var(--white);
+        overflow-x: hidden;
+      }
+
+      /* ─── NAVBAR ─── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        height: 68px;
+      }
+      .nav-logo img {
+        height: 48px;
+        width: auto;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--light-gray);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--red);
+      }
+      .nav-cta {
+        background: var(--red);
+        color: var(--white);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "Barlow", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .nav-cta:hover {
+        background: var(--red-dark);
+        transform: translateY(-1px);
+      }
+
+      /* ─── HERO ─── */
+      #hero {
+        min-height: 100vh;
+        padding-top: 68px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-glow {
+        position: absolute;
+        right: -80px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 680px;
+        height: 680px;
+        background: radial-gradient(
+          circle,
+          rgba(204, 0, 0, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-left {
+        padding: 80px 60px 80px 80px;
+      }
+      .hero-eyebrow {
+        font-family: "Barlow", sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        font-size: 12px;
+        color: var(--gray);
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .hero-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(56px, 6vw, 88px);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        margin-bottom: 20px;
+      }
+      .hero-title .white {
+        color: var(--white);
+      }
+      .hero-title .red {
+        color: var(--red);
+      }
+      .hero-sub {
+        font-size: 14px;
+        color: var(--gray);
+        margin-bottom: 36px;
+        letter-spacing: 0.04em;
+        line-height: 1.6;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 56px;
+      }
+      .btn-primary {
+        background: var(--red);
+        color: var(--white);
+        padding: 14px 28px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        transition:
+          background 0.2s,
+          transform 0.15s,
+          box-shadow 0.2s;
+        box-shadow: 0 4px 20px rgba(204, 0, 0, 0.35);
+      }
+      .btn-primary:hover {
+        background: var(--red-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(204, 0, 0, 0.45);
+      }
+      .btn-secondary {
+        border: 1.5px solid var(--border);
+        color: var(--light-gray);
+        padding: 14px 28px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--gray);
+        color: var(--white);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+      }
+      .stat-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 42px;
+        color: var(--red);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--gray);
+        letter-spacing: 0.06em;
+        margin-top: 2px;
+      }
+
+      /* Hero product grid */
+      .hero-right {
+        padding: 80px 60px 80px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .product-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          border-color 0.25s;
+        cursor: pointer;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 36px rgba(204, 0, 0, 0.18);
+        border-color: var(--red);
+      }
+      .product-icon {
+        font-size: 34px;
+        margin-bottom: 4px;
+      }
+      .product-divider {
+        width: 36px;
+        height: 2px;
+        background: var(--red);
+        border-radius: 2px;
+      }
+      .product-name {
+        font-weight: 700;
+        font-size: 13px;
+        text-align: center;
+      }
+      .product-price {
+        color: var(--red);
+        font-weight: 700;
+        font-size: 13px;
+        font-family: "Barlow Condensed", sans-serif;
+      }
+      .btn-buy {
+        background: var(--red);
+        color: var(--white);
+        border: none;
+        padding: 7px 18px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Barlow", sans-serif;
+        letter-spacing: 0.05em;
+        transition: background 0.2s;
+        margin-top: 4px;
+        text-decoration: none;
+      }
+      .btn-buy:hover {
+        background: var(--red-dark);
+      }
+
+      /* ─── SECTION HEADER ─── */
+      .section-header {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .section-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.25em;
+        color: var(--gray);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(38px, 5vw, 56px);
+        letter-spacing: 0.02em;
+        line-height: 1;
+      }
+      .section-rule {
+        width: 56px;
+        height: 3px;
+        background: var(--red);
+        margin: 16px auto 0;
+        border-radius: 2px;
+      }
+
+      /* ─── CATEGORIES ─── */
+      #categories {
+        background: var(--off-white);
+        padding: 100px 80px;
+        color: var(--black);
+      }
+      #categories .section-title {
+        color: var(--black);
+      }
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      .cat-card {
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+        display: flex;
+        flex-direction: column;
+      }
+      .cat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+      }
+      .cat-top {
+        padding: 44px 20px 36px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+      }
+      .cat-top.dark {
+        background: #111111;
+      }
+      .cat-top.red {
+        background: var(--red);
+      }
+      .cat-emoji {
+        font-size: 44px;
+        display: block;
+        margin-bottom: 0;
+      }
+      .cat-body {
+        padding: 24px 20px 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .cat-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        color: #111;
+        margin-bottom: 6px;
+      }
+      .cat-desc {
+        font-size: 12px;
+        color: #777;
+        flex: 1;
+        line-height: 1.5;
+      }
+      .cat-btn {
+        display: block;
+        margin-top: 20px;
+        background: var(--red);
+        color: var(--white);
+        text-align: center;
+        padding: 11px;
+        border-radius: 7px;
+        font-weight: 700;
+        font-size: 12px;
+        text-decoration: none;
+        letter-spacing: 0.06em;
+        transition: background 0.2s;
+      }
+      .cat-btn:hover {
+        background: var(--red-dark);
+      }
+
+      /* ─── DEALS ─── */
+      #deals {
+        padding: 100px 80px;
+        background: var(--black);
+        position: relative;
+        overflow: hidden;
+      }
+      .deals-bg-glow {
+        position: absolute;
+        left: -100px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(204, 0, 0, 0.1) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .deals-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 72px;
+        align-items: start;
+        position: relative;
+        z-index: 1;
+      }
+      .deals-left {
+        position: sticky;
+        top: 100px;
+      }
+      .deals-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--red);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .deals-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(44px, 4.5vw, 64px);
+        line-height: 0.95;
+        margin-bottom: 20px;
+      }
+      .deals-title .white {
+        color: var(--white);
+      }
+      .deals-title .red {
+        color: var(--red);
+      }
+      .deals-desc {
+        font-size: 14px;
+        color: var(--gray);
+        line-height: 1.7;
+        margin-bottom: 36px;
+      }
+      .trust-badges {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 36px;
+      }
+      .badge {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 16px;
+      }
+      .badge-icon {
+        font-size: 22px;
+      }
+      .badge-text {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--light-gray);
+      }
+
+      .deals-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .deal-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .deal-card:hover {
+        border-color: var(--red);
+        box-shadow: 0 6px 24px rgba(204, 0, 0, 0.14);
+      }
+      .deal-tag {
+        display: inline-block;
+        background: var(--red);
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 4px;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .deal-name {
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+      .deal-stars {
+        color: #ffd700;
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+      .deal-old {
+        text-decoration: line-through;
+        color: var(--gray);
+        font-size: 12px;
+      }
+      .deal-price {
+        color: var(--red);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 28px;
+        letter-spacing: 0.02em;
+      }
+      .deal-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      /* ─── TESTIMONIALS ─── */
+      #testimonials {
+        padding: 100px 80px;
+        background: var(--off-white);
+        color: var(--black);
+      }
+      #testimonials .section-title {
+        color: var(--black);
+      }
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .review-card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 32px 28px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .review-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.13);
+      }
+      .review-quote {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 52px;
+        color: var(--red);
+        line-height: 0.7;
+        margin-bottom: 12px;
+      }
+      .review-stars {
+        color: #ffd700;
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+      .review-text {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.65;
+        margin-bottom: 20px;
+      }
+      .review-divider {
+        height: 1px;
+        background: #eee;
+        margin-bottom: 16px;
+      }
+      .review-name {
+        font-weight: 700;
+        font-size: 15px;
+        color: #111;
+      }
+      .review-loc {
+        font-size: 12px;
+        color: var(--gray);
+        margin-top: 2px;
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        background: #080808;
+        border-top: 1px solid var(--border);
+        padding: 72px 80px 28px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 56px;
+      }
+      .footer-logo img {
+        height: 56px;
+        margin-bottom: 14px;
+      }
+      .footer-tagline {
+        font-size: 12px;
+        color: var(--gray);
+        font-style: italic;
+        line-height: 1.5;
+      }
+      .footer-heading {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        color: var(--red);
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: #aaa;
+        font-size: 13px;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--white);
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #aaa;
+        margin-bottom: 12px;
+      }
+      .contact-item a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .contact-item a:hover {
+        color: var(--white);
+      }
+      .contact-item .ci-icon {
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+      }
+      .whatsapp-link {
+        color: #25d366 !important;
+      }
+      .social-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #1e1e1e;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .social-btn:hover {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footer-copy {
+        font-size: 12px;
+        color: #555;
+      }
+      .footer-rc {
+        font-size: 12px;
+        color: #444;
+      }
+
+      /* ─── SCROLL ANIMATIONS ─── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ─── MOBILE ─── */
+      @media (max-width: 900px) {
+        nav {
+          padding: 0 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        #hero {
+          grid-template-columns: 1fr;
+          padding-top: 68px;
+        }
+        .hero-left {
+          padding: 48px 24px 32px;
+        }
+        .hero-right {
+          padding: 0 24px 48px;
+          grid-template-columns: 1fr 1fr;
+        }
+        #categories {
+          padding: 64px 24px;
+        }
+        .categories-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        #deals {
+          padding: 64px 24px;
+        }
+        .deals-layout {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .deals-left {
+          position: static;
+        }
+        #testimonials {
+          padding: 64px 24px;
+        }
+        .reviews-grid {
+          grid-template-columns: 1fr;
+        }
+        footer {
+          padding: 48px 24px 20px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a class="nav-logo" href="#hero">
+        <img src="logo.jpg" alt="ABM TOP INTL COMPS LTD" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#categories">Products</a></li>
+        <li><a href="#deals">Deals</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#categories">Shop Now</a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-left fade-up">
+        <p class="hero-eyebrow">
+          ABM TOP INTL COMPS LTD &nbsp;·&nbsp; RC.7395852
+        </p>
+        <h1 class="hero-title">
+          <span class="white">THE BEST<br />OF ALL</span><br />
+          <span class="red">GADGETS</span>
+        </h1>
+        <p class="hero-sub">
+          Phones &nbsp;·&nbsp; Laptops &nbsp;·&nbsp; Tablets &nbsp;·&nbsp;
+          Cameras &nbsp;·&nbsp; Smartwatches &nbsp;·&nbsp; Accessories
+        </p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#categories">Explore Products</a>
+          <a class="btn-secondary" href="#footer">Contact Us</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">500+</div>
+            <div class="stat-label">PRODUCTS</div>
+          </div>
+          <div>
+            <div class="stat-num">1K+</div>
+            <div class="stat-label">HAPPY CUSTOMERS</div>
+          </div>
+          <div>
+            <div class="stat-num">5★</div>
+            <div class="stat-label">RATED</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right fade-up" style="transition-delay: 0.15s">
+        <div class="product-card">
+          <div class="product-icon">📱</div>
+          <div class="product-divider"></div>
+          <div class="product-name">iPhone 15 Pro</div>
+          <div class="product-price">₦750,000</div>
+          <a class="btn-buy" href="#categories">Buy Now</a>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">💻</div>
+          <div class="product-divider"></div>
+          <div class="product-name">MacBook Pro</div>
+          <div class="product-price">₦1,200,000</div>
+          <a class="btn-buy" href="#categories">Buy Now</a>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">📷</div>
+          <div class="product-divider"></div>
+          <div class="product-name">Sony Camera</div>
+          <div class="product-price">₦320,000</div>
+          <a class="btn-buy" href="#categories">Buy Now</a>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🎧</div>
+          <div class="product-divider"></div>
+          <div class="product-name">AirPods Pro</div>
+          <div class="product-price">₦95,000</div>
+          <a class="btn-buy" href="#categories">Buy Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+      <div class="section-header fade-up">
+        <p class="section-eyebrow">Browse</p>
+        <h2 class="section-title">PRODUCT CATEGORIES</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card fade-up">
+          <div class="cat-top dark"><span class="cat-emoji">📱</span></div>
+          <div class="cat-body">
+            <div class="cat-name">Smartphones</div>
+            <div class="cat-desc">
+              iPhone, Samsung, Tecno, Infinix & more — all genuine, all sealed.
+            </div>
+            <a class="cat-btn" href="#">Shop Category →</a>
+          </div>
+        </div>
+        <div class="cat-card fade-up" style="transition-delay: 0.1s">
+          <div class="cat-top red"><span class="cat-emoji">💻</span></div>
+          <div class="cat-body">
+            <div class="cat-name">Laptops</div>
+            <div class="cat-desc">
+              MacBook, Dell, HP, Lenovo — power for work and play.
+            </div>
+            <a class="cat-btn" href="#">Shop Category →</a>
+          </div>
+        </div>
+        <div class="cat-card fade-up" style="transition-delay: 0.2s">
+          <div class="cat-top dark"><span class="cat-emoji">📷</span></div>
+          <div class="cat-body">
+            <div class="cat-name">Cameras</div>
+            <div class="cat-desc">
+              Canon, Sony, Nikon — capture every moment in stunning quality.
+            </div>
+            <a class="cat-btn" href="#">Shop Category →</a>
+          </div>
+        </div>
+        <div class="cat-card fade-up" style="transition-delay: 0.3s">
+          <div class="cat-top red"><span class="cat-emoji">🎧</span></div>
+          <div class="cat-body">
+            <div class="cat-name">Accessories</div>
+            <div class="cat-desc">
+              Headphones, smartwatches, iPad, chargers, cases & more.
+            </div>
+            <a class="cat-btn" href="#">Shop Category →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEALS -->
+    <section id="deals">
+      <div class="deals-bg-glow"></div>
+      <div class="deals-layout">
+        <div class="deals-left fade-up">
+          <div class="deals-tag">🔥 &nbsp;Deals of the Week</div>
+          <h2 class="deals-title">
+            <span class="white">HOT PICKS,<br />UNBEATABLE</span><br />
+            <span class="red">PRICES.</span>
+          </h2>
+          <p class="deals-desc">
+            Every week we handpick the best gadget deals just for you. Don't
+            miss out — stocks are limited.
+          </p>
+          <div class="trust-badges">
+            <div class="badge">
+              <span class="badge-icon">🛡️</span
+              ><span class="badge-text">100% Genuine Products</span>
+            </div>
+            <div class="badge">
+              <span class="badge-icon">🚚</span
+              ><span class="badge-text">Fast Delivery Nationwide</span>
+            </div>
+            <div class="badge">
+              <span class="badge-icon">📞</span
+              ><span class="badge-text">24/7 Customer Support</span>
+            </div>
+          </div>
+          <a class="btn-primary" href="#">See All Deals →</a>
+        </div>
+        <div class="deals-list fade-up" style="transition-delay: 0.15s">
+          <div class="deal-card">
+            <div>
+              <span class="deal-tag">SAVE 11%</span>
+              <div class="deal-name">Samsung Galaxy S24 Ultra</div>
+              <div class="deal-stars">★★★★★</div>
+              <div class="deal-old">₦650,000</div>
+              <div class="deal-price">₦580,000</div>
+            </div>
+            <div class="deal-right">
+              <span style="font-size: 36px">📱</span>
+              <a class="btn-buy" href="#">Buy Now</a>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div>
+              <span class="deal-tag">SAVE 15%</span>
+              <div class="deal-name">iPad Pro 12.9" M2</div>
+              <div class="deal-stars">★★★★★</div>
+              <div class="deal-old">₦850,000</div>
+              <div class="deal-price">₦720,000</div>
+            </div>
+            <div class="deal-right">
+              <span style="font-size: 36px">📲</span>
+              <a class="btn-buy" href="#">Buy Now</a>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div>
+              <span class="deal-tag">SAVE 27%</span>
+              <div class="deal-name">Sony WH-1000XM5 Headphones</div>
+              <div class="deal-stars">★★★★★</div>
+              <div class="deal-old">₦150,000</div>
+              <div class="deal-price">₦110,000</div>
+            </div>
+            <div class="deal-right">
+              <span style="font-size: 36px">🎧</span>
+              <a class="btn-buy" href="#">Buy Now</a>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div>
+              <span class="deal-tag">SAVE 18%</span>
+              <div class="deal-name">Apple Watch Series 9</div>
+              <div class="deal-stars">★★★★★</div>
+              <div class="deal-old">₦380,000</div>
+              <div class="deal-price">₦310,000</div>
+            </div>
+            <div class="deal-right">
+              <span style="font-size: 36px">⌚</span>
+              <a class="btn-buy" href="#">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-header fade-up">
+        <p class="section-eyebrow">Reviews</p>
+        <h2 class="section-title">TRUSTED BY THOUSANDS</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card fade-up">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Got my iPhone here and it was 100% genuine. Fast delivery and great
+            customer service! Will definitely order again.
+          </p>
+          <div class="review-divider"></div>
+          <div class="review-name">Amaka O.</div>
+          <div class="review-loc">Lagos, Nigeria</div>
+        </div>
+        <div class="review-card fade-up" style="transition-delay: 0.1s">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Best prices for laptops in Nigeria. My MacBook came sealed and setup
+            was smooth. Highly recommend ABM TOP!
+          </p>
+          <div class="review-divider"></div>
+          <div class="review-name">Emeka T.</div>
+          <div class="review-loc">Abuja, Nigeria</div>
+        </div>
+        <div class="review-card fade-up" style="transition-delay: 0.2s">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Amazing experience shopping here. My smartwatch arrived quickly and
+            exactly as described. Very trustworthy.
+          </p>
+          <div class="review-divider"></div>
+          <div class="review-name">Fatima B.</div>
+          <div class="review-loc">Kano, Nigeria</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="logo.jpg" alt="ABM TOP INTL COMPS LTD" />
+          </div>
+          <p class="footer-tagline">
+            ...Giving You the Best of All Gadgets...<br />Your trusted gadget
+            store in Nigeria.
+          </p>
+          <div class="social-row" style="margin-top: 20px">
+            <a class="social-btn" href="#" title="WhatsApp">💬</a>
+            <a class="social-btn" href="#" title="Instagram">📸</a>
+            <a class="social-btn" href="#" title="Facebook">👍</a>
+            <a class="social-btn" href="#" title="Twitter/X">🐦</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#categories">Products</a></li>
+            <li><a href="#deals">Hot Deals</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#footer">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Products</div>
+          <ul class="footer-links">
+            <li><a href="#">Smartphones</a></li>
+            <li><a href="#">Laptops</a></li>
+            <li><a href="#">Cameras</a></li>
+            <li><a href="#">Smartwatches</a></li>
+            <li><a href="#">iPad & Tablets</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact Us</div>
+          <div class="contact-item">
+            <span class="ci-icon">📍</span> Computer Village, Lagos, Nigeria
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <a href="tel:+2348067655910">08067655910</a> /
+            <a href="tel:+2349160429306">09160429306</a>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">✉️</span>
+            <a href="mailto:info@abmtop.com">info@abmtop.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">💬</span>
+            <a
+              href="https://wa.me/2348067655910"
+              class="whatsapp-link"
+              target="_blank"
+              >WhatsApp Us</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy"
+          >© 2024 ABM TOP INTL COMPS LTD &nbsp;·&nbsp; All Rights Reserved</span
+        >
+        <span class="footer-rc">RC.7395852</span>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll-triggered fade-up
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".fade-up")
+        .forEach((el) => observer.observe(el));
+
+      // Active nav link on scroll
+      const sections = document.querySelectorAll("section[id], footer[id]");
+      const navLinks = document.querySelectorAll(".nav-links a");
+      window.addEventListener(
+        "scroll",
+        () => {
+          let current = "";
+          sections.forEach((s) => {
+            if (window.scrollY >= s.offsetTop - 100) current = s.id;
+          });
+          navLinks.forEach((a) => {
+            a.classList.toggle(
+              "active",
+              a.getAttribute("href") === "#" + current,
+            );
+          });
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
+</html>
